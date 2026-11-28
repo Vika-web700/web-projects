@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ШаурмаMaster — самая сочная шаурма в городе!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌯 ШаурмаMaster</h1>
+    <p>Самая сочная шаурма в городе! Готовим из свежих продуктов по авторским рецептам с 2015 года. Быстро, вкусно и по-честному!</p>
+    <span class="badge">🔥 Доставка 30 минут или бесплатно!</span>
+  </header>
+  <button class="cart-toggle" onclick="toggleCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+  <section class="menu">
+    <h2>🍽️ Наше меню</h2>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>🛒 Ваш заказ</h3>
+      <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cartView">
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Корзина пуста 🥲<br>Добавьте что-нибудь вкусненькое!</div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+        <button class="btn" style="width:100%; padding:15px;" onclick="showOrderForm()">Оформить заказ</button>
+      </div>
+    </div>
+    <div class="order-form" id="orderForm">
+      <h3>📝 Контактные данные</h3>
+      <div class="form-group"><label>Ваше имя *</label><input type="text" id="clientName" placeholder="Иван" required></div>
+      <div class="form-group"><label>Телефон *</label><input type="tel" id="clientPhone" placeholder="+7 (999) 123-45-67" required></div>
+      <div class="form-group"><label>Адрес доставки *</label><input type="text" id="clientAddress" placeholder="ул. Пушкина, д. 10, кв. 5" required></div>
+      <div class="form-group"><label>Способ оплаты</label><select id="payment"><option>Наличными курьеру</option><option>Картой курьеру</option><option>Перевод по СБП</option></select></div>
+      <div class="form-group"><label>Комментарий к заказу</label><textarea id="comment" rows="2" placeholder="Без лука, побольше соуса..."></textarea></div>
+      <button class="btn" style="width:100%; padding:15px;" onclick="submitOrder()">✅ Подтвердить заказ</button>
+      <button class="btn btn-yellow" style="width:100%; padding:12px; margin-top:10px;" onclick="backToCart()">← Назад в корзину</button>
+    </div>
+  </div>
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <h2>✅ Заказ принят!</h2>
+      <p>Спасибо за заказ! Мы уже готовим вашу шаурму 🔥<br>Курьер свяжется с вами в течение 5 минут.</p>
+      <button class="btn" onclick="closeModal()">Отлично!</button>
+    </div>
+  </div>
+  <footer>
+    <p>📍 г. Москва, ул. Вкусная, д. 15</p>
+    <p>📞 +7 (999) 123-45-67 | 🕐 Ежедневно с 10:00 до 23:00</p>
+    <p>© 2026 ШаурмаMaster. Все права защищены.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
